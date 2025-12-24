@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para sa’yo</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #0a1a2a, #0f3057, #1b4965);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #f5f5f5;
+        }
+
+        .card {
+            max-width: 720px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            animation: fadeIn 2s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: normal;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .heart {
+            text-align: center;
+            font-size: 26px;
+            margin-top: 15px;
+            color: #5dade2; /* ASUL */
+            animation: pulse 1.5s infinite;
+        }
+
+        .tap {
+            text-align: center;
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bgm" loop preload="auto">
+        <source src="ginintuang-tanawin.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" onclick="playMusic()">
+        <div class="tap" id="tapText">Tap anywhere to play the song 🎧</div>
+
+        <h1>Hi Jhyra!</h1>
+
+        <p>
+‎‎Merry Christmas! Siguro ay nabasa mo na ang tulang isinulat ko para sa’yo. Marahil ay nabigla ka sa mga sinabi ko dahil biglaan ito, pero hindi ko na kasi kayang itago pa ang nararamdaman ko. Nais ko nang magpakatotoo sa’yo at ipahayag kung ano ang nasa puso ko.
+‎Hindi ko hinihiling na suklian mo agad ang nararamdaman ko. Ang tanging nais ko lamang ay ang maging tapat sa’yo. Ngunit kung mapagbibigyan mo ako ng pag-asa, ng isang pagkakataon na makapiling ka at mapatunayan ang sarili ko, ipapangako kong mamahalin, pahahalagahan, igagalang, aalagaan, at iingatan kita sa paraang nararapat para sa’yo.
+‎Hindi man ako kagwapuhan o mayaman, ang maipapangako ko sa’yo ay kaya kong patunayan ang aking mga salita at mahalin ka nang buong-buo at totoo.
+‎Kaya heto ako ngayon, buong tapang na nagtatanong:
+‎Pwede ba kitang ligawan, aking minamahal na Paraluman?
+‎Iginagalang ko anuman ang maging desisyon mo. Kung hindi mo ako kayang piliin, ayos lang tatanggapin ko iyon. At kung matapos ang pagtatapat kong ito ay tratuhin mo pa rin ako bilang kaibigan, tulad ng dati, ako’y lubos na magpapasalamat. Ngunit kung bibigyan mo ako ng pagkakataon na patunayan ang sarili ko sa’yo, ako ang magiging pinakamasayang lalaki sa mundo, at gagawin ko ang lahat upang hindi ka biguin.
+‎Maraming salamat.
+        </p>
+
+        <div class="heart">💙</div>
+
+        <div class="signature">
+            — Jhonel
+        </div>
+    </div>
+
+    <script>
+        let hasPlayed = false;
+
+        function playMusic() {
+            if (hasPlayed) return;
+
+            const music = document.getElementById("bgm");
+            const tapText = document.getElementById("tapText");
+
+            music.muted = false;
+            music.play().catch(() => {
+                console.log("Autoplay blocked, tap again.");
+            });
+
+            tapText.style.display = "none";
+            hasPlayed = true;
+        }
+    </script>
+
+</body>
+</html>
